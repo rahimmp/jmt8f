@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}مشاهدة {{ movie.title }} — RA7 CINEMA{% endblock %}
+{% block content %}
+<section class="player-page"><span class="eyebrow">RA7 PLAYER</span><h1>{{ movie.title }}</h1>
+<div class="player-frame"><div class="player-message"><div class="big-play">▶</div><h2>منطقة المشاهدة</h2><p>أضف رابط فيديو مرخّصاً أو معرّف تضمين YouTube لهذا العنوان لعرضه هنا.</p><small>لا يتم استخدام كوكيز جلسات الحسابات الشخصية.</small></div></div>
+<a class="back-link" href="{{ url_for('movie_detail', movie_id=movie.id) }}">← العودة إلى تفاصيل الفيلم</a></section>
+{% endblock %}

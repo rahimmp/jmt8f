@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — RA7 CINEMA{% endblock %}
+{% block content %}
+<section class="detail">
+  <div class="detail-poster">{% if movie.poster %}<img src="{{ movie.poster }}" alt="{{ movie.title }}">{% else %}<div class="poster-placeholder">RA7<br><small>CINEMA</small></div>{% endif %}</div>
+  <div class="detail-copy"><span class="eyebrow">تفاصيل الفيلم</span><h1>{{ movie.title }}</h1><div class="hero-meta"><span>★ {{ movie.rating }}</span><span>{{ movie.year }}</span><span>{{ movie.genre }}</span></div><p>{{ movie.overview }}</p><a class="primary-btn" href="{{ url_for('watch', movie_id=movie.id) }}">الانتقال للمشاهدة <b>▶</b></a><a class="back-link" href="/">العودة إلى الرئيسية</a></div>
+</section>
+{% endblock %}

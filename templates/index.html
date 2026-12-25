@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}RA7 CINEMA — اكتشف الأفلام{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-shade"></div>
+  <div class="hero-content"><span class="eyebrow">عالمك السينمائي يبدأ هنا</span><h1>{{ featured.title }}</h1>
+    <p>{{ featured.overview }}</p><div class="hero-meta"><span>★ {{ featured.rating }}</span><span>{{ featured.year }}</span><span>اختيارات سينمائية</span></div>
+    <a class="primary-btn" href="{{ url_for('movie_detail', movie_id=featured.id) }}">اكتشف الفيلم <b>←</b></a>
+  </div><div class="hero-orb"></div>
+</section>
+<section class="catalog" id="catalog">
+  <div class="section-head"><div><span class="eyebrow">مختارة لك</span><h2>{% if query %}نتائج البحث عن “{{ query }}”{% else %}أفلام تستحق المشاهدة{% endif %}</h2></div><span class="count">{{ movies|length }} فيلم</span></div>
+  {% if movies %}
+  <div class="movie-grid">
+  {% for movie in movies %}
+    <a class="movie-card" href="{{ url_for('movie_detail', movie_id=movie.id) }}">
+      <div class="poster">{% if movie.poster %}<img loading="lazy" src="{{ movie.poster }}" alt="{{ movie.title }}">{% else %}<div class="poster-placeholder">RA7<br><small>CINEMA</small></div>{% endif %}<span class="rating">★ {{ movie.rating }}</span><span class="play">▶</span></div>
+      <div class="movie-info"><h3>{{ movie.title }}</h3><span>{{ movie.year or 'حديثاً' }} <i>•</i> {{ movie.genre }}</span></div>
+    </a>
+  {% endfor %}
+  </div>
+  {% else %}<div class="empty">لم نعثر على نتائج. جرّب اسماً آخر.</div>{% endif %}
+</section>
+{% endblock %}
